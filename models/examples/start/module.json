@@ -1,0 +1,60 @@
+{
+ "standard_version": "1.0-draft5",
+ "version": "2.1",
+ "name": "start",
+ "title": "始端（ハンドル）",
+ "frame": "module frame: table at Z = 0; a port's pose is where its origin stands (x, y) and the direction it faces (heading, deg from +X, counter-clockwise seen from above)",
+ "ports": [
+  {
+   "id": 1,
+   "x": 40.0,
+   "y": 0.0,
+   "heading_deg": 0.0
+  }
+ ],
+ "input_port": 1,
+ "turns": [
+  {
+   "port": 2,
+   "per_input_turn": 1.0,
+   "offset_deg": 0.0,
+   "note": "turns of this port per +1 turn of port 1; + is clockwise seen from outside the port"
+  }
+ ],
+ "ratio": "—",
+ "upstream_port": null,
+ "backdrivable": true,
+ "tile_mm": [
+  40,
+  60
+ ],
+ "height_mm": 44.5,
+ "parts": [
+  {
+   "file": "base.stl",
+   "count": 1,
+   "role": "fixed"
+  },
+  {
+   "file": "crank.stl",
+   "count": 1,
+   "role": "turns"
+  },
+  {
+   "file": "grip.stl",
+   "count": 1,
+   "role": "turns"
+  },
+  {
+   "file": "collar.stl",
+   "count": 1,
+   "role": "turns"
+  }
+ ],
+ "standard_parts": {
+  "rotor": 1,
+  "cap": 1
+ },
+ "expected_overlaps": [],
+ "notes": "role: fixed = 止まる（黒）, turns = 回る（白）, passes = 動きを伝える（赤。いまは白で刷っている）"
+}

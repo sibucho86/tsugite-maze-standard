@@ -1,0 +1,61 @@
+{
+ "standard_version": "1.0-draft5",
+ "version": "2.0",
+ "name": "hobson",
+ "title": "ホブソン継手（直角）",
+ "frame": "module frame: table at Z = 0; a port's pose is where its origin stands (x, y) and the direction it faces (heading, deg from +X, counter-clockwise seen from above)",
+ "ports": [
+  {
+   "id": 1,
+   "x": 85.0,
+   "y": 22.0,
+   "heading_deg": 0.0
+  },
+  {
+   "id": 2,
+   "x": 22.0,
+   "y": 85.0,
+   "heading_deg": 90.0
+  }
+ ],
+ "input_port": 1,
+ "turns": [
+  {
+   "port": 2,
+   "per_input_turn": -1.0,
+   "offset_deg": 36.0,
+   "note": "turns of this port per +1 turn of port 1; + is clockwise seen from outside the port"
+  }
+ ],
+ "ratio": "1:1",
+ "upstream_port": null,
+ "backdrivable": true,
+ "tile_mm": [
+  85,
+  85
+ ],
+ "height_mm": 38.6,
+ "parts": [
+  {
+   "file": "base.stl",
+   "count": 1,
+   "role": "fixed"
+  },
+  {
+   "file": "hub.stl",
+   "count": 2,
+   "role": "turns"
+  },
+  {
+   "file": "rod.stl",
+   "count": 5,
+   "role": "passes"
+  }
+ ],
+ "standard_parts": {
+  "rotor": 2,
+  "cap": 2
+ },
+ "expected_overlaps": [],
+ "notes": "role: fixed = 止まる（黒）, turns = 回る（白）, passes = 動きを伝える（赤。いまは白で刷っている）"
+}

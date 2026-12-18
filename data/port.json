@@ -1,0 +1,474 @@
+{
+ "standard": "繋がる継手迷路 連結部の規格",
+ "version": "1.0-draft5",
+ "units": "mm, deg",
+ "frames": {
+  "axis": "axis frame: origin where the shaft axis meets the port plane; +X out of the module; +Z up; Z = 0 on the shaft axis (table at Z = -25)",
+  "table": "port frame of the package and of the STEP files: the same, but Z = 0 on the table (shaft axis at Z = 25)",
+  "note": "Seen from outside (looking along -X), +Y is to the right. Add 25 to Z to go from the axis frame to the table frame."
+ },
+ "names": {
+  "LK": "lock key (ロックキー) and the ridge on the pads that it holds; it replaced the lock pin of draft1. LK_ heights (LK_TOP, LK_KEY_Z, the third value of LK_POCKET, the second of LK_LIP) are above the pad's top (5 above the table); LK_ values along Y are from the shaft axis on the +Y side, the -Y side is the mirror image; half widths (LK_W0, LK_W_FLAT, LK_W_BUMP, LK_X, LK_X_FINGER) are from the port plane, X = 0"
+ },
+ "constants": {
+  "frame": "axis",
+  "values": {
+   "H": 25.0,
+   "BASE_T": 5.0,
+   "PORT_DEPTH": 14.0,
+   "PORT_HALF_W": 15.0,
+   "N_CLAW": 3,
+   "CLAW_R_IN": 6.5,
+   "CLAW_R_OUT": 10.0,
+   "CLAW_ANGLE": 46.0,
+   "CLAW_H": 5.0,
+   "CLAW_TIP_GAP": 1.5,
+   "CLAW_TIP_CHAMFER": 0.8,
+   "CLAW_ROOT_X": -3.25,
+   "CLAW_OVERLAP": 3.5,
+   "DRUM_R": 10.0,
+   "FLANGE_R": 12.0,
+   "FLANGE_T": 1.6,
+   "DRUM_X0": -10.5,
+   "SQUARE_HOLE": 6.6,
+   "SQUARE_RELIEF_R": 0.7,
+   "SQUARE_SHAFT": 6.0,
+   "SQUARE_MIN_INSERT": 7.0,
+   "SHAFT_EDGE_CHAMFER": 0.5,
+   "SHAFT_TIP_CHAMFER": 1.0,
+   "SHAFT_MAX_D": 9.0,
+   "AXIAL_CLR": 0.3,
+   "FRONT_WALL_X": [
+    -10.2,
+    -5.7
+   ],
+   "REAR_WALL_X": [
+    -14.0,
+    -12.4
+   ],
+   "REAR_WALL_HALF_W": 8.0,
+   "CRADLE_R": 10.25,
+   "REAR_SLOT_R": 4.75,
+   "CAP_R": 13.6,
+   "CAP_X": [
+    -12.3,
+    -5.7
+   ],
+   "CAP_FLANGE_R": 12.4,
+   "CAP_STEP_X": -9.9,
+   "CAP_EDGE": 0.6,
+   "CAP_LEG_T": 1.5,
+   "CAP_LEG_CLR": 0.1,
+   "WALL_HALF_W": 12.0,
+   "WALL_TOP_CHAMFER": 0.6,
+   "CAP_ROOT": 0.5,
+   "HOOK_D": 1.4,
+   "HOOK_TIP": 0.5,
+   "HOOK_RETAIN_DEG": 45.0,
+   "HOOK_RAMP_DEG": 30.0,
+   "HOOK_PRELOAD": 0.4,
+   "HOOK_X": [
+    -9.5,
+    -6.3
+   ],
+   "WINDOW_Z": -13.0,
+   "WINDOW_D": 1.8,
+   "WINDOW_X": [
+    -9.7,
+    -6.2
+   ],
+   "WINDOW_FLOOR": -17.4,
+   "CAP_LEG_Z0": -17.6,
+   "KEY_X": [
+    -8.75,
+    -7.15
+   ],
+   "KEY_Y0": 10.45,
+   "KEY_H": 0.8,
+   "KEY_CLR": 0.25,
+   "KEY_NOTCH_H": 1.2,
+   "LK_TOP": 4.0,
+   "LK_W0": 2.9,
+   "LK_END": 13.2,
+   "LK_JAW_CLR": 0.1,
+   "LK_HOOK_CLR": 0.1,
+   "LK_SEAT": 0.2,
+   "LK_CATCH": 0.5,
+   "LK_IN_DEG": 30.0,
+   "LK_OUT_DEG": 40.0,
+   "LK_BUMP_TOP": 0.4,
+   "LK_HOOK": 0.8,
+   "LK_HOOK_RAMP": 0.6,
+   "LK_HOOK_Y": [
+    1.9,
+    2.5
+   ],
+   "LK_HOOK_GAP": -0.1,
+   "LK_ROOT_Y": 11.5,
+   "LK_ROOT_R": 0.6,
+   "LK_X": 5.5,
+   "LK_CORNER_R": 1.0,
+   "LK_FINGER": [
+    1.7,
+    0.95
+   ],
+   "LK_POCKET": [
+    2.0,
+    10.9,
+    1.8
+   ],
+   "LK_LIP": [
+    0.8,
+    3.0
+   ],
+   "LK_LIP_CLR": 0.2,
+   "LK_KEY_Z": [
+    0.05,
+    3.95
+   ],
+   "LK_W_FLAT": 3.2,
+   "LK_W_BUMP": 3.7,
+   "LK_X_FINGER": 3.8,
+   "LK_Y_FLAT": 2.4,
+   "LK_SEATED": 0.283909963117728,
+   "LK_PEAK": 0.7,
+   "LK_KEY_LEN": 14.139230484541326,
+   "LK_SLIDE": 12.339230484541325,
+   "TS_Y": 7.0,
+   "TONGUE_LEN": 7.0,
+   "TONGUE_HALF_W": 3.4,
+   "TONGUE_T": 2.2,
+   "PRONG_T": 1.8,
+   "SLIT_X0": 1.5,
+   "BARB": 0.35,
+   "BARB_X": [
+    3.8,
+    4.4,
+    5.3,
+    6.0
+   ],
+   "TIP_CHAMFER": 1.0,
+   "SOCKET_HALF_W": 3.6,
+   "SOCKET_DEPTH": 8.0,
+   "SOCKET_H": 2.7,
+   "POCKET_HALF_W": 4.1,
+   "POCKET_X": [
+    -6.6,
+    -3.4
+   ],
+   "SLIDE_TO_JOIN": 7.0
+  }
+ },
+ "derived": {
+  "play_deg": 28.0,
+  "claw_tip_x": 1.75,
+  "cap_top_above_table": 38.6,
+  "offset_room": 1.5724923213978403,
+  "lock_key": {
+   "size": [
+    11.0,
+    14.14,
+    3.9
+   ],
+   "slide_to_lock": 12.34,
+   "finger_sprung_home": 0.28,
+   "finger_sprung_passing_bump": 0.7,
+   "ridge_top_above_table": 9.0,
+   "hook_height_drawn_in_port_reference": 0.4961
+  }
+ },
+ "module": {
+  "shaft_square": 6.0,
+  "shaft_tip_x": -4.0,
+  "shaft_end_chamfered_length": 9.0,
+  "shaft_max_diameter_in_port": 9.0,
+  "base_thickness_outside_pads": 3.0,
+  "pad_overlap": 0.5,
+  "slot_radius_for_square_bar": 4.75
+ },
+ "bearing": {
+  "note": "A bearing of a module's own, between the ports. Advice, not part of the port: printed, assembled and chosen in 2026-12. A square bar turns in a wall's U cradle on a round journal: a neck on the bar and a C-shaped ring on it. Where the shaft is pushed upward, a keeper closes the cradle. Lengths along the shaft are X; heights are from the shaft axis.",
+  "cradle_radius": 4.75,
+  "wall_thickness": 4.0,
+  "wall_half_width": 7.0,
+  "wall_top": "at the shaft axis",
+  "journal_ring": {
+   "outer_radius": 4.5,
+   "bore_radius": 3.4,
+   "wall": 1.1,
+   "length": 4.2,
+   "mouth_width": 5.0,
+   "opens_per_side_going_on": 0.5
+  },
+  "neck": {
+   "length": 4.6,
+   "ring_to_each_end": 0.2,
+   "corner_radius": 3.25,
+   "bed_edge_chamfer": 1.75,
+   "ridge_width": 4.7,
+   "ridge_top_radius": 4.4,
+   "note": "the bar's four edges are cut back to corner_radius from the axis (the two bed edges by a 45 deg chamfer, the two top edges by a round); a round ridge on top fills the ring's mouth"
+  },
+  "ear": {
+   "thickness": 2.0,
+   "room_to_wall": 0.3,
+   "half_width": 6.0
+  },
+  "keeper": {
+   "top_above_axis": 7.5,
+   "leg_thickness": 1.5,
+   "leg_bottom": -17.6,
+   "hook_depth": 1.4,
+   "hook_catch_deg": 45.0,
+   "legs_sprung_when_seated": 0.4,
+   "pocket_depth": 1.8,
+   "pocket_z": [
+    -17.4,
+    -13.0
+   ],
+   "wall_skin_at_each_face": 0.5,
+   "note": "the main bearing cap's snap on a small gate; the pockets are closed at both faces of the wall, so the keeper cannot slide along the shaft"
+  },
+  "example_wall_x": [
+   -21.6,
+   -17.6
+  ]
+ },
+ "check": {
+  "frame": "table",
+  "envelope": {
+   "x": [
+    -13.9,
+    9.0
+   ],
+   "y": [
+    -14.9,
+    14.9
+   ],
+   "z": [
+    -1.0,
+    60.0
+   ]
+  },
+  "keep_top": {
+   "x": [
+    -12.8,
+    1.75
+   ],
+   "y": [
+    -14.1,
+    14.1
+   ],
+   "z": [
+    5.05,
+    60.0
+   ]
+  },
+  "keep_key_right": {
+   "x": [
+    -5.65,
+    0.0
+   ],
+   "y": [
+    14.1,
+    32.0
+   ],
+   "z": [
+    5.05,
+    60.0
+   ]
+  },
+  "keep_front": {
+   "x": [
+    0.05,
+    40.0
+   ],
+   "y": [
+    -80.0,
+    80.0
+   ],
+   "z": [
+    0.05,
+    60.0
+   ]
+  },
+  "tongue_way": {
+   "x": [
+    -0.5,
+    7.6
+   ],
+   "y": [
+    -11.05,
+    -2.95
+   ],
+   "z": [
+    -0.5,
+    2.4
+   ]
+  },
+  "shaft_way": {
+   "radius": 4.6,
+   "x": [
+    -14.5,
+    -3.9
+   ],
+   "axis_z": 25.0
+  },
+  "note": "keep_key_left is keep_key_right mirrored in Y. keep_top has the shaft way cut out; keep_front has the tongue way cut out. The solids stop at Z = 60, 40 beyond the port plane and 80 to each side: for a larger module, extend them the same way. The solids start 0.05 off the pad's top and the port plane and the shaft way is 0.1 wider than the rule, so that parts that just touch are not counted."
+ },
+ "check_axis_frame": {
+  "frame": "axis",
+  "envelope": {
+   "x": [
+    -13.9,
+    9.0
+   ],
+   "y": [
+    -14.9,
+    14.9
+   ],
+   "z": [
+    -26.0,
+    35.0
+   ]
+  },
+  "keep_top": {
+   "x": [
+    -12.8,
+    1.75
+   ],
+   "y": [
+    -14.1,
+    14.1
+   ],
+   "z": [
+    -19.95,
+    35.0
+   ]
+  },
+  "keep_key_right": {
+   "x": [
+    -5.65,
+    0.0
+   ],
+   "y": [
+    14.1,
+    32.0
+   ],
+   "z": [
+    -19.95,
+    35.0
+   ]
+  },
+  "keep_front": {
+   "x": [
+    0.05,
+    40.0
+   ],
+   "y": [
+    -80.0,
+    80.0
+   ],
+   "z": [
+    -24.95,
+    35.0
+   ]
+  },
+  "tongue_way": {
+   "x": [
+    -0.5,
+    7.6
+   ],
+   "y": [
+    -11.05,
+    -2.95
+   ],
+   "z": [
+    -25.5,
+    -22.6
+   ]
+  },
+  "shaft_way": {
+   "radius": 4.6,
+   "x": [
+    -14.5,
+    -3.9
+   ],
+   "axis_z": 0.0
+  }
+ },
+ "step_bodies": {
+  "models/port/port_blank.step": [
+   "PORT_BLANK"
+  ],
+  "models/port/port_reference.step": [
+   "PORT_BLANK",
+   "ROTOR",
+   "CAP",
+   "LOCK_KEY_L",
+   "LOCK_KEY_R",
+   "SHAFT_END"
+  ],
+  "models/port/keepout.step": [
+   "KEEP_TOP",
+   "KEEP_KEY_L",
+   "KEEP_KEY_R",
+   "KEEP_FRONT"
+  ],
+  "models/port/shaft_end.step": [
+   "SHAFT_END"
+  ],
+  "models/port/square_hole_tool.step": [
+   "SQUARE_HOLE_TOOL"
+  ],
+  "models/standard_parts/rotor.step": [
+   "ROTOR"
+  ],
+  "models/standard_parts/cap.step": [
+   "CAP"
+  ],
+  "models/standard_parts/lock_key.step": [
+   "LOCK_KEY"
+  ],
+  "models/bearing/journal_ring.step": [
+   "JOURNAL_RING"
+  ],
+  "models/bearing/keeper.step": [
+   "KEEPER"
+  ],
+  "models/bearing/journal_bar.step": [
+   "JOURNAL_BAR"
+  ],
+  "models/bearing/bearing_wall.step": [
+   "BEARING_WALL"
+  ],
+  "models/bearing/bearing_reference.step": [
+   "BEARING_WALL",
+   "JOURNAL_BAR",
+   "JOURNAL_RING",
+   "KEEPER_SEATED"
+  ]
+ },
+ "not_part_of_the_standard": {
+  "note": "dimensions of the first test pair only",
+  "values": {
+   "BASE_LEN": 38.0,
+   "WALL2_X": [
+    -36.0,
+    -32.0
+   ],
+   "WALL2_HALF_W": 6.5,
+   "SHAFT_D": 8.0,
+   "WALL2_HOLE_D": 8.5,
+   "KNOB_R": 8.0,
+   "KNOB_X": [
+    -46.0,
+    -36.3
+   ],
+   "SQUARE_X": [
+    -12.3,
+    -4.0
+   ]
+  }
+ }
+}
