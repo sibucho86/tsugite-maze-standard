@@ -1,0 +1,6 @@
+# Python の作業ファイル
+__pycache__/
+# check/check_module.py の作業フォルダ（終わると消える）
+_check_tmp_*/
+# tools/example.py を動かすとできる見本
+my_modules/_example/

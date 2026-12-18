@@ -18,6 +18,7 @@
 
 - 標準の軸受キャップは、台と約 0.47 mm³ 重なります（かぎの締め代）。この組は数えません。
 - 歯車の歯を包む回転体どうしのように、重なっていて正しい組は、`module.json` の `expected_overlaps` に書きます。
+- 軸押さえは、はまった形（`models/bearing/keeper_seated.step`）を `module.step` に入れます。刷る形の `keeper.step` は、脚の締め代の分だけ壁と約 0.6 mm³ 重なります。
 - `keepout.step` の形は、高さ Z＝60、外へ 40、左右へ 80 までです。これより大きいモジュールは、同じ決まりを延ばして確かめます。
 
 ## プログラム
@@ -28,6 +29,9 @@ python check/check_module.py <module.step と module.json のあるフォルダ>
 
 - 1と2と、組んだ状態の干渉を調べます。このフォルダの一式と SolidCraft だけで動きます。確かめたのは SolidCraft 0.21 です。SolidCraft は無料の CAD で、https://solidcraft.io/ から手に入ります。`sc.py` が `solidcraft-cli` を呼びます。見つからないときは、環境変数 `SOLIDCRAFT_CLI` に `solidcraft-cli` の場所を入れます。
 - `module.step` は、組んだ状態のモジュール（モジュール座標、机が Z＝0）。物体の名前は、台を `BASE`（または `…_BASE`）、回転体に `ROTOR`、キャップに `CAP` を含めます。
+- そのポートの回転体とキャップは、名前と位置で見分けます。標準の位置にない回転体やキャップが `KEEP_TOP` に入っていれば、入っていると出ます。
+- 終わりに、台の外形（ほぞを含めない）と、STEP の姿勢でいちばん高い所を、申告の `tile_mm`、`height_mm` と並べて出します。`expected_overlaps` に STEP にない名前があるときも知らせます。どちらも「申告の見直し」と出るだけで、適合の判定には入りません。
+- 作業用のファイル（数 MB）は、`module.step` と同じフォルダに `_check_tmp_…` の名前で作り、終わると消します。そのフォルダに書けないときは、システムの一時フォルダを使います。
 - 3は、作った人が自分のモデルで調べます。
 
 ## このフォルダのファイル

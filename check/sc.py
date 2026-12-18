@@ -2,7 +2,11 @@
 
 Conventions: one named body per part.  Sketches on plane "YZ" use (Y, Z) as sketch (x, y) and extrude
 along +X; on plane "XY" they use (X, Y) and extrude along +Z; on plane "XZ" they use (X, -Z) and extrude
-along +Y.  Tools should overlap their target by 0.5 mm (coincident faces make booleans slow or fail)."""
+along +Y.  Tools should overlap their target by 0.5 mm (coincident faces make booleans slow or fail).
+
+All coordinates are world coordinates (the module frame), also for bodies read from a STEP file with a
+matrix.  SolidCraft keeps such a body in a component of its own and its solid.move works in that component's
+frame: move() and turn() therefore lift the bodies into the design's root first (see to_root)."""
 import json
 import math
 import os
@@ -25,9 +29,22 @@ class Script:
     def __init__(self):
         self.cmds = []
         self.nsk = 0
+        self.rooted = set()       # bodies this script has already lifted into the root (see to_root)
 
     def add(self, command, **params):
+        if command == "file.insert_step":
+            self.rooted.clear()   # a STEP can bring a body under a name that was used before
         self.cmds.append({"command": command, "params": params})
+
+    def to_root(self, bodies):
+        """lift bodies into the design's root component, where they are (their place in the world is kept).
+        A STEP read with a matrix sits in a component placed by that matrix, and solid.move then works in the
+        component's own frame: a turn about the module's +X turns such a body about its own +X, through its
+        own origin.  In the root, the component's frame is the world's.  Harmless for bodies already there."""
+        todo = [b for b in bodies if b not in self.rooted]
+        if todo:
+            self.add("component.move_bodies", bodies=todo, component=0)
+            self.rooted.update(todo)
 
     def _op(self, p, name, op, target):
         if op == "new":
@@ -70,7 +87,8 @@ class Script:
         self.add("solid.extrude", **p)
 
     def move(self, bodies, axis=None, angle=0.0, translate=(0, 0, 0)):
-        """rotate about an axis through the world origin, then translate."""
+        """rotate about an axis through the world origin, then translate (world coordinates, for every body:
+        the bodies are lifted into the root first, which adds one command the first time a body is moved)."""
         p = dict(bodies=list(bodies))
         if axis is not None and abs(angle) > 1e-9:
             p["axis"] = list(axis)
@@ -78,6 +96,7 @@ class Script:
         if any(abs(t) > 1e-9 for t in translate):
             p["translate"] = [round(t, 6) for t in translate]
         if len(p) > 1:
+            self.to_root(p["bodies"])
             self.add("solid.move", **p)
 
     def combine(self, target, tools, op="join", keep=False):
@@ -87,7 +106,8 @@ class Script:
         self.add("solid.chamfer", body=body, distance=str(d), edges=[[round(v, 4) for v in q] for q in pts])
 
     def turn(self, bodies, point, direction, angle):
-        """rotate bodies by angle (deg) about the line through point along direction (a world axis)."""
+        """rotate bodies by angle (deg) about the line through point along direction (world coordinates;
+        right-handed about direction)."""
         if abs(angle) < 1e-9:
             return
         a = math.radians(angle)

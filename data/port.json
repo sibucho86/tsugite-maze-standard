@@ -1,6 +1,6 @@
 {
  "standard": "繋がる継手迷路 連結部の規格",
- "version": "1.0-draft5",
+ "version": "1.0-draft6",
  "units": "mm, deg",
  "frames": {
   "axis": "axis frame: origin where the shaft axis meets the port plane; +X out of the module; +Z up; Z = 0 on the shaft axis (table at Z = -25)",
@@ -435,6 +435,9 @@
   ],
   "models/bearing/keeper.step": [
    "KEEPER"
+  ],
+  "models/bearing/keeper_seated.step": [
+   "KEEPER_SEATED"
   ],
   "models/bearing/journal_bar.step": [
    "JOURNAL_BAR"
