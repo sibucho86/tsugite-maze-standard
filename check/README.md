@@ -40,6 +40,7 @@ python check/check_module.py <module.step と module.json のあるフォルダ>
 |---|---|
 | `check_module.py`、`sc.py` | 上のプログラム |
 | `check_standard.py` | 基準モジュール6台を、元の設計プログラムから直接調べるもの。元のプロジェクトの `cad/` フォルダが要る（この一式だけでは動かない） |
+| `module_checks.txt` | 基準モジュール6台に `check_module.py` を流した結果（1と2） |
 | `standard_checks.txt` | 基準モジュール6台の、1と2の結果 |
 | `mod_checks.txt` | 基準モジュール6台の、3の結果 |
 | `worm_gear_checks.txt`、`bevel_gear_checks.txt` | 歯車の歯どうしのかみ合いの計算結果 |

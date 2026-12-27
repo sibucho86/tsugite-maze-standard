@@ -1,6 +1,6 @@
 {
  "standard": "繋がる継手迷路 連結部の規格",
- "version": "1.0-draft6",
+ "version": "1.0-draft7",
  "units": "mm, deg",
  "frames": {
   "axis": "axis frame: origin where the shaft axis meets the port plane; +X out of the module; +Z up; Z = 0 on the shaft axis (table at Z = -25)",
@@ -58,6 +58,12 @@
    "CAP_STEP_X": -9.9,
    "CAP_EDGE": 0.6,
    "CAP_LEG_T": 1.5,
+   "CAP_LEG_EDGE": 0.4,
+   "CAP_LEG_END": [
+    0.5,
+    0.35
+   ],
+   "CAP_FOOT_EDGE": 0.8,
    "CAP_LEG_CLR": 0.1,
    "WALL_HALF_W": 12.0,
    "WALL_TOP_CHAMFER": 0.6,
@@ -87,6 +93,8 @@
    "KEY_H": 0.8,
    "KEY_CLR": 0.25,
    "KEY_NOTCH_H": 1.2,
+   "KEY_SLOPE_GAP": 0.35,
+   "CAP_LIP": 0.4,
    "LK_TOP": 4.0,
    "LK_W0": 2.9,
    "LK_END": 13.2,

@@ -1,5 +1,6 @@
 """Port of the connected-joint-maze standard: single source of truth for its dimensions (v1.0 draft; the
-dimensions are those of v0.7.  The history below tells how they came about).
+dimensions are those of v0.7, but for the bearing cap, which draft 7 reshaped.  The history below tells how they
+came about).
 
 Port frame (one per port of a module):
   origin P = where the shaft axis meets the port plane (the module's boundary),
@@ -29,7 +30,10 @@ in from above.  Now a flat lock key slides in from each side of the joint, over 
 (half of it on each base), and ends flush with the pads' side faces.  Shape D (a key held by a wedge) failed
 in print; shape E (spring fingers that click over a bump) was printed twice and its second trial was chosen
 (build_snap_test2.py: the key with 1.7 fingers, the 0.5 bump, lips at both ends).  The lock pin's code and
-dimensions are kept in cad/legacy_v06/."""
+dimensions are kept in cad/legacy_v06/.
+v1.0 draft 7 (2026-12-27): the bearing cap prints without support.  Its notches over the wall's key had a flat
+ceiling and close at 45 deg now, and the edges that fingers meet and the legs' ends are broken.  Nothing else
+changed, and the caps of draft 6 and before still fit."""
 import math
 
 # ---- overall
@@ -78,6 +82,11 @@ CAP_FLANGE_R = 12.4         # inside the arch over the flange (0.4 radial cleara
 CAP_STEP_X = -9.9           # the arch is cut back to CAP_FLANGE_R behind this (0.6 off the flange's face)
 CAP_EDGE = 0.6              # chamfer on the arch's outer edges
 CAP_LEG_T = 1.5
+CAP_LEG_EDGE = 0.4          # chamfer on the legs' two long outer edges (fingers meet them; 0.4 leaves enough of the leg on the bed)
+CAP_LEG_END = (0.5, 0.35)   # the legs' lower ends: chamfer outside, inside (more would meet the hook's lead-in when it is drawn
+                            # without preload); the ends' front and back edges have CAP_LEG_EDGE.  A dropped cap can come to rest
+                            # on its arch with the legs up
+CAP_FOOT_EDGE = 0.8         # the arch's two feet behind the legs: their back corner is cut off this much at 45 deg
 CAP_LEG_CLR = 0.1           # leg to wall side, before the legs are sprung open by the preload
 WALL_HALF_W = CAP_R - CAP_LEG_T - CAP_LEG_CLR      # 12.0: front wall
 WALL_TOP_CHAMFER = 0.6      # top outer edges of the front wall: lead-in for the hooks
@@ -90,7 +99,7 @@ HOOK_PRELOAD = 0.4          # seated, each leg stays sprung open this much: the 
                             # down onto the wall.  Height error moves it one for one: with +-0.4 (window and
                             # cap together) the legs stay sprung 0..0.8 and the hooks catch 1.3..0.5 deep
 HOOK_X = (-9.5, -6.3)       # hook along the axis: square back end; the front end grows at 45 deg from zero at
-                            # -6.3 (the cap prints front face down, so this is its only overhang)
+                            # -6.3 (the cap prints front face down)
 WINDOW_Z = -13.0            # top of the window (flat: a 3.5 bridge when the base prints)
 WINDOW_D = 1.8              # window depth into the wall (the hook goes in 0.9 when seated)
 WINDOW_X = (-9.7, -6.2)     # a closed pocket: 0.5 of wall left at each face of the front wall
@@ -98,7 +107,10 @@ WINDOW_FLOOR = -17.4
 CAP_LEG_Z0 = -17.6          # bottom of the legs (a fingernail spreads them to take the cap off)
 KEY_X = (-8.75, -7.15)      # key on each top corner of the front wall: locates the cap along the axis
 KEY_Y0, KEY_H = 10.45, 0.8  # from here out to the chamfer, this high
-KEY_CLR, KEY_NOTCH_H = 0.25, 1.2            # the cap's notch over the key: side clearance, depth
+KEY_CLR, KEY_NOTCH_H = 0.25, 1.2            # the cap's notch over the key: clearance in front and outside, depth
+KEY_SLOPE_GAP = 0.35        # behind the key the notch closes at 45 deg, rising inward as the cap prints (no support): this far
+                            # from the key's back at the key's outer end, more further in.  Until draft6 it was a flat ceiling
+CAP_LIP = 0.4               # the slope ends this far before CAP_STEP_X, so that it does not run out into a knife's edge
 
 # ---- lock key (standard part 3) and the ridge it holds (part of the base).  A ridge runs along the joint on
 # top of the pads, half of it on each base.  The key is a flat fork that slides over the ridge from the side
